@@ -33,7 +33,7 @@ h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:.4em 0 .5em;font-fam
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--fg)}
 .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:50px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:50px}
 .stat{border-left:3px solid var(--accent);padding:4px 14px}.stat strong{display:block;font-size:1.6rem}.stat span{color:var(--muted);font-size:.9rem}
 section{padding:64px 0;border-top:1px solid var(--line)}
 h2{font-family:Georgia,serif;font-size:1.9rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 32px}
@@ -56,9 +56,11 @@ h2{font-family:Georgia,serif;font-size:1.9rem;margin:0 0 8px}.sub{color:var(--mu
 blockquote{margin:0;padding:18px 22px;border-left:4px solid var(--accent2);background:var(--card);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:1.1rem}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
 .proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;color:var(--muted);font-size:.85rem}.proof b{color:var(--fg);font-weight:600}
-.glance{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.gl{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:22px}
+.gi{font-family:Georgia,serif;font-size:1.6rem;color:var(--line);font-weight:700;line-height:1}
 .glance h3{margin:0 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}.glance p{margin:0;font-size:.95rem}
-.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .impact div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.impact strong{display:block;font-size:1.5rem;color:var(--accent)}.impact span{font-size:.9rem;color:var(--muted)}
 .card.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .card{transition:transform .15s;scroll-margin-top:80px}.card:hover{transform:translateY(-3px)}
@@ -90,6 +92,7 @@ blockquote{margin:0;padding:18px 22px;border-left:4px solid var(--accent2);backg
 .top.show{opacity:1;pointer-events:auto}
 nav ul a.active{color:var(--fg);font-weight:600}
 @media(max-width:520px){.co{flex-direction:column}}
+#glance{padding-top:40px}
 footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -107,24 +110,20 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <div class="stats">
 <div class="stat"><strong>9+ years</strong><span>in data science and analytics</span></div>
 <div class="stat"><strong>5 awards</strong><span>in data and AI challenges</span></div>
-<div class="stat"><strong>3 publications</strong><span>Journal, Microsoft AI blog, and undergraduate research</span></div>
-<div class="stat"><strong>4 public-good themes</strong><span>Education, climate, fisheries, transport</span></div>
+<div class="stat"><strong>10+ hackathons</strong><span>projects with real-world impact</span></div>
 </div>
 </header>
 <section id="glance" aria-label="At a glance"><div class="wrap">
-<h2>At a glance</h2><p class="sub">The short version.</p>
 <div class="glance">
-<div><h3>Who</h3><p>Data Scientist and Manager at Security Bank. BS Statistics (UPLB) and postgraduate AI/ML (UT Austin).</p></div>
-<div><h3>Focus</h3><p>Open data, geospatial analysis, and AI applied to Philippine public problems.</p></div>
-<div><h3>Proof</h3><p>Winner of the Bangsamoro Data Challenge. Grand Prize at Microsoft's Climate Hackathon. Published in Nordic Machine Intelligence.</p></div>
-<div><h3>Strength</h3><p>I take ideas past the prototype stage. My work runs in production inside a regulated bank.</p></div>
+<div class="gl"><h3>Who</h3><p>Data Scientist and Manager at Security Bank. BS Statistics (UPLB) and postgraduate AI/ML (UT Austin).</p></div>
+<div class="gl"><h3>Focus</h3><p>Statistician by training, data scientist by trade, AI engineer in practice. Hackathons taught me to go from a blank page to a working prototype in days.</p></div>
+<div class="gl"><h3>Strength</h3><p>I take ideas past the prototype stage. My work runs in production inside a regulated bank.</p></div>
 </div></div></section>
 <section id="impact"><div class="wrap">
 <h2>Measured impact</h2><p class="sub">Results from my professional work.</p>
 <div class="impact">
 <div><strong>Days → minutes</strong><span>to prepare a client view for bank Relationship Managers (WealthView)</span></div>
 <div><strong>80% less</strong><span>manual data processing across 4 departments</span></div>
-<div><strong>1 day → 1 hour</strong><span>log analysis using language models</span></div>
 <div><strong>30% more</strong><span>defects caught with anomaly detection</span></div>
 </div></div></section>
 <section id="work"><div class="wrap">
