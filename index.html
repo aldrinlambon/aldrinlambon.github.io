@@ -61,8 +61,11 @@ blockquote{margin:0;padding:18px 22px;border-left:4px solid var(--accent2);backg
 .impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .impact div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.impact strong{display:block;font-size:1.5rem;color:var(--accent)}.impact span{font-size:.9rem;color:var(--muted)}
 .card.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+.card{transition:transform .15s;scroll-margin-top:80px}.card:hover{transform:translateY(-3px)}
+.card:target{outline:3px solid var(--accent2);outline-offset:4px;animation:pulse 1.6s ease-out 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent2) 45%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+.aw a.pl{font-weight:600;text-decoration:none;border-bottom:1px dashed var(--accent)}.aw a.pl:after{content:" ↗";font-size:.8em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}.card:target{animation:none}}
 @media print{.top,nav,.filters,.cta,.skip{display:none}section{padding:18px 0;break-inside:avoid}body{background:#fff;color:#000}.card{break-inside:avoid}}
 .xp{display:flex;flex-direction:column;gap:16px}
 .co{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
@@ -94,7 +97,6 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <a class="skip" href="#main">Skip to content</a>
 <nav><div class="wrap"><b>Aldrin Lambon</b>
 <ul><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#publications">Publications</a></li><li><a href="#awards">Awards</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
-
 <main id="main">
 <header class="wrap">
 <div class="eyebrow">Data Scientist · Manila, Philippines</div>
@@ -109,7 +111,6 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <div class="stat"><strong>4 public-good themes</strong><span>Education, climate, fisheries, transport</span></div>
 </div>
 </header>
-
 <section id="glance" aria-label="At a glance"><div class="wrap">
 <h2>At a glance</h2><p class="sub">The short version.</p>
 <div class="glance">
@@ -118,7 +119,6 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <div><h3>Proof</h3><p>Winner of the Bangsamoro Data Challenge. Grand Prize at Microsoft's Climate Hackathon. Published in Nordic Machine Intelligence.</p></div>
 <div><h3>Strength</h3><p>I take ideas past the prototype stage. My work runs in production inside a regulated bank.</p></div>
 </div></div></section>
-
 <section id="impact"><div class="wrap">
 <h2>Measured impact</h2><p class="sub">Results from my professional work.</p>
 <div class="impact">
@@ -127,7 +127,6 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <div><strong>1 day → 1 hour</strong><span>log analysis using language models</span></div>
 <div><strong>30% more</strong><span>defects caught with anomaly detection</span></div>
 </div></div></section>
-
 <section id="work"><div class="wrap">
 <h2>Selected work</h2><p class="sub">Projects for public good, research, and real-world AI.</p>
 <div class="filters" role="group" aria-label="Filter projects">
@@ -137,71 +136,66 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <button type="button" data-f="ai" aria-pressed="false">Generative AI</button>
 </div>
 <div class="grid" id="projects">
-<article class="card feat" data-c="gov"><span class="badge">★ Winner · Bangsamoro Data Challenge 2020</span>
+<article class="card feat" id="p-sages" data-c="gov"><span class="badge">★ Winner · Bangsamoro Data Challenge 2020</span>
 <h3>SAGES: Access to Education in BARMM</h3>
 <p>Looked at how easily people can reach schools in BARMM, both by population and by location. Built a dashboard for policymakers and used statistics and machine learning to suggest where new schools should go. Group project; I handled data processing and the dashboard.</p>
 <div class="tags"><span>Geospatial</span><span>Machine learning</span><span>Open data</span></div>
-<div class="links"><a href="https://github.com/aldrinlambon/SagesBARMM" target="_blank" rel="noopener">Code</a><a href="https://public.tableau.com/profile/myra.saet8551#!/vizhome/Educationgap_16068356551150/Dashboard1" target="_blank" rel="noopener">Education gap dashboard</a></div></article>
-
-<article class="card feat" data-c="climate"><span class="badge">★ Grand Prize · Climate Hackathon 2022</span>
+<div class="links"><a href="https://github.com/aldrinlambon/SagesBARMM" target="_blank" rel="noopener">Code</a></div></article>
+<article class="card feat" id="p-avera" data-c="climate"><span class="badge">★ Grand Prize · Climate Hackathon 2022</span>
 <h3>AVERA: Automated Vessel Emission and Route Analysis</h3>
 <p>A prototype for tracking ship emissions. It combines voyage and vessel data so users can see emission patterns by vessel type, route, and time period.</p>
 <div class="tags"><span>Azure</span><span>PostgreSQL</span><span>Power BI</span></div>
 <div class="links"><a href="https://techcommunity.microsoft.com/t5/ai-machine-learning-blog/introducing-avera-automated-vessel-emission-and-route-analysis/ba-p/3567554" target="_blank" rel="noopener">Microsoft AI blog feature</a></div></article>
-
-<article class="card" data-c="ai"><span class="badge">1st Runner-up · AWS GenAI Hackathon 2025</span>
+<article class="card feat" id="p-fishmaze" data-c="climate"><span class="badge">★ 1st Runner-up · FishAI Challenge 2022</span>
+<h3>FishMAZE: Fish Monitoring and AI-based Zone Evaluation</h3>
+<p>Predicts where fish are likely to be, shows the results in visuals fishermen can understand, and recommends sustainable fishing routes.</p>
+<div class="tags"><span>Machine learning</span><span>Geospatial</span><span>Published</span></div>
+<div class="links"><a href="https://doi.org/10.5617/nmi.9941" target="_blank" rel="noopener">Paper (Nordic Machine Intelligence)</a></div></article>
+<article class="card" id="p-wealthview" data-c="ai"><span class="badge">1st Runner-up · AWS GenAI Hackathon 2025</span>
 <h3>WealthView: Generative AI for Relationship Managers</h3>
 <p>Automates the data pipeline behind the bank's Relationship Managers. Client information that took days to compile is ready in minutes, so they can serve clients faster and better, improving customer satisfaction and service.</p>
 <div class="tags"><span>Generative AI</span><span>AWS</span><span>Pipeline automation</span></div></article>
-
-<article class="card" data-c="ai"><span class="badge">Project lead · Data scientist</span>
+<article class="card" id="p-oasis" data-c="ai"><span class="badge">Project lead · Data scientist</span>
 <h3>OASIS</h3>
 <p>A hackathon project built on open-weight GPT models. I led the team and did the data science work.</p>
 <!-- TODO: replace with 1-2 lines on the problem and the result -->
 <div class="tags"><span>Open-weight LLMs</span><span>Python</span></div>
 <div class="links"><a href="https://github.com/myrasaet/oasis-gpt-oss" target="_blank" rel="noopener">Code</a><a href="https://devpost.com/software/placeholder-9kzraq" target="_blank" rel="noopener">Devpost</a></div></article>
-
-<article class="card" data-c="gov"><span class="badge">Open data dashboard</span>
+<article class="card" id="p-adb" data-c="gov"><span class="badge">ADB · World Statistics Day 2020</span>
+<h3>Education Gap: ADB Data Storytelling and Visualization Challenge</h3>
+<p>An interactive Education Gap dashboard built for the Asian Development Bank's World Statistics Day challenge, which asked teams to answer a development policy question using ADB's Key Indicators for Asia and the Pacific. Group project; I handled data processing and the dashboard.</p>
+<!-- TODO: add the key finding and the result (award or placement, if any) -->
+<div class="tags"><span>Tableau</span><span>Data visualization</span><span>Education</span><span>SDGs</span></div>
+<div class="links"><a href="https://public.tableau.com/profile/myra.saet8551#!/vizhome/Educationgap_16068356551150/Dashboard1" target="_blank" rel="noopener">Education gap dashboard</a><a href="https://challenges.adb.org/en/challenges/data-storytelling-visualization" target="_blank" rel="noopener">Challenge page</a></div></article>
+<article class="card" id="p-bangsamoro" data-c="gov"><span class="badge">Open data dashboard</span>
 <h3>Bangsamoro Socio-Economic Profile</h3>
 <p>A population and socio-economic dashboard that makes BARMM open data quicker to read and use for government agencies.</p>
 <div class="tags"><span>Tableau</span><span>Open data</span></div>
 <div class="links"><a href="https://public.tableau.com/profile/aldrinlambon#!/vizhome/BangsamoroSocio-EconomicProfile/OpenBangsamoroData" target="_blank" rel="noopener">View dashboard</a></div></article>
-
-<article class="card" data-c="climate"><span class="badge">1st Runner-up · FishAI Challenge 2022</span>
-<h3>FishMAZE: Fish Monitoring and AI-based Zone Evaluation</h3>
-<p>Predicts where fish are likely to be, shows the results in visuals fishermen can understand, and recommends sustainable fishing routes.</p>
-<div class="tags"><span>Machine learning</span><span>Geospatial</span><span>Published</span></div>
-<div class="links"><a href="https://doi.org/10.5617/nmi.9941" target="_blank" rel="noopener">Paper (Nordic Machine Intelligence)</a></div></article>
-
-<article class="card" data-c="gov"><span class="badge">Top 5 · Accenture Data Challenge 2018</span>
+<article class="card" id="p-mrt3" data-c="gov"><span class="badge">Top 5 · Accenture Data Challenge 2018</span>
 <h3>Predicting MRT-3 Service Breakdowns</h3>
 <p>A deep learning model that predicts MRT-3 breakdowns from passenger traffic, helping plan staffing and maintenance ahead of time.</p>
 <div class="tags"><span>Deep learning</span><span>Time series</span></div></article>
-
-<article class="card" data-c="climate gov"><span class="badge">Undergraduate research · 2016</span>
+<article class="card" id="p-typhoon" data-c="climate gov"><span class="badge">Undergraduate research · 2016</span>
 <h3>Typhoon Disaster-Prone Provinces in the Philippines</h3>
 <p>A spatial analysis of where typhoons hit and where they cause the most damage. It found that these are often different places, and recommended a government review of disaster planning.</p>
 <div class="tags"><span>Spatial statistics</span><span>Disaster risk</span></div></article>
 </div></div></section>
-
 <section id="experience"><div class="wrap">
 <h2>Experience</h2><p class="sub">9+ years across banking, business process outsourcing, real estate tech, and manufacturing R&amp;D.</p>
 <div class="xp">
-
 <article class="co"><div class="logo" aria-hidden="true">SB</div><div class="cob">
 <h3>Security Bank Corporation</h3><div class="meta">Full-time · Manila, Philippines</div>
 <div class="role"><h4>Data Scientist, Manager</h4><div class="meta"><time datetime="2023-07">Jul 2023</time> – Present · <span class="dur" data-from="2023-07"></span></div>
 <ul><li>Leads generative AI and machine learning work to modernize financial crime compliance.</li><li>Built financial risk models with forecast error (MAPE) under 20%, meeting central bank requirements.</li><li>Built unsupervised customer segmentation models that improved marketing efficiency by 30%.</li></ul>
 <ul class="chips sm"><li>Generative AI</li><li>AWS SageMaker</li><li>PySpark</li><li>Risk modeling</li></ul></div>
 </div></article>
-
 <article class="co"><div class="logo" aria-hidden="true">TU</div><div class="cob">
 <h3>TaskUs</h3><div class="meta">Full-time · Remote</div>
 <div class="role"><h4>Business Insights Manager</h4><div class="meta"><time datetime="2021-10">Oct 2021</time> – <time datetime="2023-07">Jul 2023</time> · 1 yr 10 mos</div>
 <ul><li>Built business intelligence tools in Python and Power BI that cut manual data processing by 80% across 4 departments.</li><li>Led 6 data analysts using agile, cutting reporting turnaround from 2 weeks to 1 week.</li></ul>
 <ul class="chips sm"><li>Python</li><li>Power BI</li><li>Team leadership</li><li>Agile</li></ul></div>
 </div></article>
-
 <article class="co"><div class="logo" aria-hidden="true">VC</div><div class="cob">
 <h3>Virtual Champs Global</h3><div class="meta">Full-time · Remote · 1 yr 6 mos</div>
 <div class="roles">
@@ -212,7 +206,6 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 </div>
 <ul class="chips sm"><li>Machine learning</li><li>AWS</li><li>Power BI</li></ul>
 </div></article>
-
 <article class="co"><div class="logo" aria-hidden="true">AW</div><div class="cob">
 <h3>Advanced World Solutions</h3><div class="meta">Full-time · Muntinlupa, Philippines · 2 yrs 6 mos</div>
 <div class="roles">
@@ -223,9 +216,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 </div>
 <ul class="chips sm"><li>Anomaly detection</li><li>NLP</li><li>Python</li><li>Tableau</li></ul>
 </div></article>
-
 </div></div></section>
-
 <section id="toolkit"><div class="wrap">
 <h2>Toolkit</h2><p class="sub">What I use to take a problem from raw data to a working product.</p>
 <div class="tk">
@@ -243,7 +234,6 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <div class="edrow"><div class="logo" aria-hidden="true">UP</div><div><b>University of the Philippines Los Baños</b><span>BS Statistics · 2016</span><small>Statistical Computing, Time Series Analysis, Multivariate Data Analysis</small></div></div>
 </div>
 </div></section>
-
 <section id="publications"><div class="wrap">
 <h2>Publications</h2><p class="sub">Journal, featured, and academic work.</p>
 <ul class="timeline">
@@ -251,17 +241,16 @@ footer{padding:40px 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <li><span class="when">2022</span><div><h3>Introducing AVERA: Automated Vessel Emission and Route Analysis</h3><p>Microsoft AI and Machine Learning Blog · <a href="https://techcommunity.microsoft.com/t5/ai-machine-learning-blog/introducing-avera-automated-vessel-emission-and-route-analysis/ba-p/3567554" target="_blank" rel="noopener">Read article</a></p></div></li>
 <li><span class="when">2016</span><div><h3>Determination of Typhoon Disaster-Prone Provinces in the Philippines Using Spatial Analysis</h3><p>Undergraduate research paper, Institute of Statistics, University of the Philippines Los Baños. Presented at the 17th Faculty-Student Conference on Statistical Sciences.</p></div></li>
 </ul></div></section>
-
 <section id="awards"><div class="wrap">
-<h2>Awards</h2><p class="sub">Results in data and AI competitions.</p>
-<ul class="timeline">
-<li><span class="when">2025</span><div><h3>1st Runner-up, AWS Generative AI Hackathon</h3><p>WealthView</p></div></li>
-<li><span class="when">2022</span><div><h3>Grand Prize, Climate Hackathon (Microsoft and Macsimum)</h3><p>AVERA</p></div></li>
-<li><span class="when">2022</span><div><h3>1st Runner-up, FishAI Sustainable Commercial Fishing Challenge</h3><p>FishMAZE</p></div></li>
-<li><span class="when">2021</span><div><h3>Winner, Bangsamoro Data Challenge 2020 (The Asia Foundation and Data Ethics PH)</h3><p>SAGES</p></div></li>
-<li><span class="when">2018</span><div><h3>Top 5 Predictive Model, Accenture Data Challenge</h3><p>MRT-3 breakdown prediction</p></div></li>
+<h2>Awards</h2><p class="sub">Results in data and AI competitions. Select a project name to jump to it.</p>
+<ul class="timeline aw">
+<li><span class="when">2025</span><div><h3>1st Runner-up, AWS Generative AI Hackathon</h3><p><a class="pl" href="#p-wealthview">WealthView</a>: an automated pipeline with generative AI that prepares client information for bank Relationship Managers in minutes instead of days.</p></div></li>
+<li><span class="when">2022</span><div><h3>Grand Prize, Climate Hackathon (Microsoft and Macsimum)</h3><p><a class="pl" href="#p-avera">AVERA</a>: a prototype that combines voyage and vessel data to show ship emission patterns by vessel type, route, and time. Featured on the Microsoft AI and Machine Learning Blog.</p></div></li>
+<li><span class="when">2022</span><div><h3>1st Runner-up, FishAI Sustainable Commercial Fishing Challenge</h3><p><a class="pl" href="#p-fishmaze">FishMAZE</a>: predicts where fish are likely to be and recommends sustainable fishing routes. Published in Nordic Machine Intelligence.</p></div></li>
+<li><span class="when">2021</span><div><h3>Winner, Bangsamoro Data Challenge 2020 (The Asia Foundation and Data Ethics PH)</h3><p><a class="pl" href="#p-sages">SAGES</a>: an assessment of school access in BARMM, with a dashboard for policymakers and suggested sites for new schools.</p></div></li>
+<li><span class="when">2018</span><div><h3>Top 5 Predictive Model, Accenture Data Challenge</h3><p><a class="pl" href="#p-mrt3">MRT-3 breakdown prediction</a>: a deep learning model that predicts service breakdowns from passenger traffic to plan staffing and maintenance.</p></div></li>
+<!-- TODO: if the ADB entry won or placed, add it here and link to #p-adb -->
 </ul></div></section>
-
 <section id="contact"><div class="wrap">
 <h2>Let's work together</h2><p class="sub">Open to collaborations, speaking, research partnerships, and data and AI projects with real-world impact.</p>
 <div class="cta"><a class="btn primary" href="mailto:aldrinlambon@gmail.com">aldrinlambon@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/aldrinlambon/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/aldrinlambon" target="_blank" rel="noopener">GitHub</a></div>
@@ -278,6 +267,8 @@ if('IntersectionObserver' in window){var links={};document.querySelectorAll('nav
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&links[e.target.id]){Object.keys(links).forEach(function(k){links[k].classList.remove('active')});links[e.target.id].classList.add('active')}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(function(sec){io.observe(sec)});}
 var btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('#projects .card');
+function showAll(){btns.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all')});cards.forEach(function(c){c.hidden=false})}
+document.querySelectorAll('a.pl').forEach(function(a){a.addEventListener('click',showAll)});
 btns.forEach(function(b){b.addEventListener('click',function(){
 var f=b.dataset.f;btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
 cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.c.split(' ').indexOf(f)>-1)});
